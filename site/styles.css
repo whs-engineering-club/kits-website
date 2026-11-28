@@ -115,7 +115,7 @@ details[open]::details-content { block-size: auto; }
 .stage3d .over .new::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; }
 .stage3d .hint { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: var(--ink-3); pointer-events: none; }
 .viewer-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.viewer-label { position: absolute; left: 0; top: 0; background: var(--bg); color: var(--ink); font: 500 12px var(--sans); padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.viewer-label { position: absolute; left: 0; top: 0; background: var(--bg); color: var(--ink); font: 500 12px var(--sans); padding: 5px 10px; border-radius: 12px; width: max-content; max-width: 230px; text-align: center; text-wrap: balance; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
 .viewer-msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--ink-3); font-size: 14px; }
 [data-hero-viewer] .viewer-labels { display: none; }
 .no3d .stage3d { display: none; }
@@ -206,6 +206,16 @@ body {
 .top nav a { padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--ink-2); transition: background-color 150ms ease, color 150ms ease; }
 .top nav a:hover, .top nav a[aria-current] { background: var(--surface); color: var(--ink); }
 @media (prefers-reduced-transparency: reduce) { .top { background: var(--bg); backdrop-filter: none; } }
+/* Language switch (EN / ES), top right. The thumb slides toward the active language. */
+.lang { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font: 600 13px var(--sans); color: var(--ink-3, var(--ink-2)); letter-spacing: 0.02em; flex: none; }
+.lang > span:first-child { color: var(--ink); }
+.lang[aria-checked="true"] > span:first-child { color: var(--ink-2); }
+.lang[aria-checked="true"] > span:last-child { color: var(--ink); }
+.lang-track { width: 36px; height: 22px; border-radius: 999px; background: var(--surface-2); position: relative; transition: background-color 200ms ease; }
+.lang-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform 200ms var(--ease-out); }
+.lang[aria-checked="true"] .lang-track { background: var(--btn); }
+.lang[aria-checked="true"] .lang-track::after { transform: translateX(14px); }
+.lang:focus-visible { outline: 2px solid var(--btn); outline-offset: 2px; }
 
 /* ---------- home hero: full-bleed live model (Workshop layout) on the kit's colour ---------- */
 .stage-hero { position: relative; height: max(640px, 88vh); margin-top: -68px; background: var(--kc); overflow: hidden; transition: background-color 400ms ease; }
@@ -342,7 +352,12 @@ html[data-vt="morph"]::view-transition-group(*) { animation-duration: 380ms; ani
 }
 @media (max-width: 600px) {
   .brand span, .top .btn { display: none; }
-  .top nav { margin: 0 0 0 auto; }
+  .brand img { flex: none; }
+  .top-in { gap: 10px; }
+  .top nav { margin: 0 0 0 auto; gap: 0; }
+  .top nav a { padding: 8px 9px; }
+  .lang { padding: 0 10px; gap: 6px; }
+  .lang > span:first-child { display: none; } /* "ES" beside the switch is the cue that matters */
   .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .stage-hero { height: max(600px, 92vh); }
 }

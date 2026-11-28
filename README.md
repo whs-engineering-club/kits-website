@@ -11,6 +11,9 @@ Each kit has its own colour, which follows it into tiles, headers and the 3D bac
 | `data/kits.mjs` | Kit content: parts, concepts, build guides, the Arduino mini-unit. Edit this, then run `npm run build`. |
 | `data/plans.mjs` | Week-by-week lesson plans and bonus lessons for each kit (from the club's lesson-plan document). |
 | `data/step-details.mjs` | A short "what this step does and why" note for every build step. |
+| `data/es.mjs` | Spanish translations of all the kit content, keyed by the English text. `npm run build` writes `site/data-es.js` from it and lists any text still missing a translation. |
+| `site/i18n.js` | The English / Spanish switch in the header. Interface text is written inline as `t('English', 'Español')`; the choice is remembered per browser, and a first visit follows the browser's language. |
+| `site/labels-es.js` | Spanish captions for the 3D step models, keyed by the English caption. |
 | `site/` | The frontend (plain HTML/CSS/JS, no build tools). `site/data.js` is generated. |
 | `site/app.js` | Page templates (home, kits, kit, build, Arduino unit). |
 | `site/core.js` | Router, shared page blocks, and the build-page controller that keeps the steps and the 3D model in sync. |

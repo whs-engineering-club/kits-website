@@ -16,6 +16,7 @@
 //   b.label(text, [x,y,z]) shows a caption on the current step only.
 //   b.effect((step, time) => {}) runs every frame (glow, motion).
 import * as THREE from 'three';
+import { label3d } from './i18n.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const V = (p) => (p.isVector3 ? p.clone() : new THREE.Vector3(p[0], p[1], p[2]));
@@ -439,7 +440,7 @@ export function mountViewer(el, build, opts = {}) {
   const labelEls = b.labels.map((l) => {
     const d = document.createElement('div');
     d.className = 'viewer-label';
-    d.textContent = l.text;
+    d.textContent = label3d(l.text);
     labelLayer.appendChild(d);
     return d;
   });
